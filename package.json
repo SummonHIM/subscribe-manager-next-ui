@@ -18,20 +18,20 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
-    "@primeuix/themes": "^2.0.2",
-    "@primevue/forms": "^4.5.4",
+    "@primeuix/themes": "^2.0.3",
+    "@primevue/forms": "^4.5.5",
     "@tailwindcss/vite": "^4.1.18",
     "axios": "^1.22.0",
     "nprogress": "^0.2.0",
     "pinia": "^3.0.4",
     "pinia-plugin-persistedstate": "^4.7.1",
     "primeicons": "^7.0.0",
-    "primevue": "^4.5.4",
+    "primevue": "^4.5.5",
     "qrcode": "^1.5.4",
     "tailwindcss": "^4.1.18",
-    "uuid": "^13.0.0",
-    "vue": "^3.5.26",
-    "vue-router": "^4.6.4"
+    "uuid": "^13.0.2",
+    "vue": "^3.5.47",
+    "vue-router": "^4.6.5"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
