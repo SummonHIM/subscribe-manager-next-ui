@@ -74,12 +74,20 @@ export default defineConfig({
     },
   ],
 
-  /* Run the dev server locally, build + preview on CI. */
-  webServer: {
-    command: process.env.CI
-      ? 'npm run build-only && npm run preview -- --host 127.0.0.1 --port 4173'
-      : 'npm run dev -- --host 127.0.0.1 --port 5173',
-    port: process.env.CI ? 4173 : 5173,
-    reuseExistingServer: !process.env.CI,
-  },
+  /* 本地跑 dev server（mock OIDC 与 CI 无关，始终只用于本地） */
+  webServer: [
+    {
+      command: process.env.CI
+        ? 'npm run build-only && npm run preview -- --host 127.0.0.1 --port 4173'
+        : 'npm run dev -- --host 127.0.0.1 --port 5173',
+      port: process.env.CI ? 4173 : 5173,
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      /* 最小 OIDC Provider，供「自动登录」用例使用；也可单独 pnpm mock:oidc 启动 */
+      command: 'npm run mock:oidc',
+      port: 9000,
+      reuseExistingServer: !process.env.CI,
+    },
+  ],
 })
