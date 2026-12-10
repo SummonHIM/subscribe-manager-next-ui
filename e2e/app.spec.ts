@@ -1,9 +1,11 @@
-import { type Page, expect, test } from '@playwright/test'
+import { type Page, expect, test } from './fixtures/test'
 
 /**
  * 进入已登录状态。
  *
- * 首次访问会经过 mock OIDC 自动登录，登录完成后渲染首页。
+ * 默认走 e2e/fixtures 里的假后端：`/api/v3/user/` 直接返回用户，
+ * 因此不需要 OIDC 与真实后端。设 `E2E_REAL_BACKEND=1` 时改走真实的
+ * mock OIDC 自动登录流程（见 e2e/README.md）。
  */
 async function login(page: Page) {
   await page.goto('/')
